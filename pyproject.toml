@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reconai-langchain"
+version = "0.1.0"
+description = "Control layer for LangChain agents — logging, trust scoring, recovery, and safe escalation to Recon.AI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Recon.AI" }]
+keywords = ["langchain", "agents", "trust", "reliability", "recon"]
+dependencies = [
+  "httpx>=0.25",
+]
+
+[project.optional-dependencies]
+langchain = [
+  "langchain-core>=0.2.0",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[project.urls]
+Homepage = "https://github.com/Trustbyrecon/reconai-langchain"
+Repository = "https://github.com/Trustbyrecon/reconai-langchain"
+Documentation = "https://github.com/Trustbyrecon/reconai-langchain#readme"
+
+[tool.hatch.build.targets.wheel]
+# Distribution name is reconai-langchain, but importable package is `reconai/`.
+packages = ["reconai"]
+
+[tool.hatch.build.targets.sdist]
+include = ["reconai", "examples", "README.md", "pyproject.toml", "LICENSE"]
