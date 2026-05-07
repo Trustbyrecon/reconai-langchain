@@ -1,7 +1,7 @@
 # reconai-langchain
 
-[![PyPI](https://img.shields.io/pypi/v/reconai-langchain.svg)](https://pypi.org/project/reconai-langchain/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://pypi.org/project/reconai-langchain/)
+[![PyPI](https://img.shields.io/badge/pypi-not%20published%20yet-lightgrey)](https://pypi.org/project/reconai-langchain/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 **Installable adapter for LangChain** — add visibility into agent runs: local evaluation-style signals, an optional in-process execution timeline, retry/reprompt patterns, and HTTP hooks for a **deployed Recon.AI** backend when you set `dry_run=False` and credentials.
@@ -10,14 +10,16 @@ With **`dry_run=True`** (the default), nothing leaves your machine unless you op
 
 ## Install
 
-```bash
-pip install "reconai-langchain[langchain]"
-```
-
-Install from this repository (optional):
+**Until the first PyPI release**, install from this repository:
 
 ```bash
 pip install "reconai-langchain[langchain] @ git+https://github.com/Trustbyrecon/reconai-langchain.git"
+```
+
+After publish to [PyPI](https://pypi.org/project/reconai-langchain/):
+
+```bash
+pip install "reconai-langchain[langchain]"
 ```
 
 **Python 3.10+**
@@ -51,7 +53,7 @@ from reconai import GhostLog, ReconCallbackHandler, ReconConfig
 # callbacks = [ReconCallbackHandler(ReconConfig(dry_run=True), ghostlog=log)]
 ```
 
-Requires: `pip install "reconai-langchain[langchain]"`.
+Requires the adapter with the **`[langchain]`** extra (install as above).
 
 ## Configuration (summary)
 
@@ -91,4 +93,4 @@ MIT — see [LICENSE](LICENSE).
 ## Links
 
 - **Demos:** [Trustbyrecon/reconai-langchain-quickstart](https://github.com/Trustbyrecon/reconai-langchain-quickstart)
-- **PyPI:** [reconai-langchain](https://pypi.org/project/reconai-langchain/)
+- **PyPI (when live):** [reconai-langchain](https://pypi.org/project/reconai-langchain/)
